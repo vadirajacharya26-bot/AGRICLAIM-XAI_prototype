@@ -2,8 +2,9 @@
 import torch
 import torch.nn as nn
 
-# Convolution Block
+
 class ConvBlock(nn.Module):
+
     def __init__(self, in_channels, out_channels):
         super().__init__()
 
@@ -21,8 +22,8 @@ class ConvBlock(nn.Module):
         return self.block(x)
 
 
-# U-Net Model
 class UNet(nn.Module):
+
     def __init__(self, in_channels=28):
         super().__init__()
 
@@ -65,5 +66,3 @@ class UNet(nn.Module):
 
         return self.out(d1)
 
-
-print("U-Net model code saved successfully!")
