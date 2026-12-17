@@ -3,3 +3,6 @@ torch
 numpy
 rasterio
 matplotlib
+
+reportlab
+
