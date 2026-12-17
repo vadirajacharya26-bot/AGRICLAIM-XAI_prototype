@@ -1,8 +1,5 @@
-
-streamlit
-Pillow
+streamlit==1.68.0
 torch
 numpy
 rasterio
 matplotlib
-
