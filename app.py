@@ -9,6 +9,17 @@ import numpy as np
 import rasterio
 import torch.nn.functional as F
 import matplotlib.pyplot as plt
+from src.model import UNet
+
+@st.cache_resource
+def get_supabase_client():
+    from supabase import create_client
+
+    return create_client(
+        st.secrets["SUPABASE_URL"],
+        st.secrets["SUPABASE_KEY"]
+    )
+
 
 PROJECT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PROJECT)
