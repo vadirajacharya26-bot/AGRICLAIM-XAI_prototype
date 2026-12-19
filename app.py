@@ -1,5 +1,4 @@
-from src.model import UNet
-from agents.claim_agent import analyze_claim
+
 import os
 import sys
 import json
@@ -27,6 +26,7 @@ PROJECT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, PROJECT)
 
 from src.model import UNet
+from agents.claim_agent import analyze_claim
 
 st.set_page_config(
     page_title="AgriClaim-XAI",
