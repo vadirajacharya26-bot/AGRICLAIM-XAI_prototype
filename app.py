@@ -786,6 +786,56 @@ elif page == "Fraud Detection":
         )
 
 
+
+elif page == "Agentic AI Assessment":
+
+    st.title("🤖 Agentic AI Claim Assessment")
+
+    st.write(
+        "Multiple AI agents analyse the submitted insurance claim "
+        "and prepare a preliminary assessment."
+    )
+
+    claim = st.session_state.get("claim_record")
+
+    if claim is None:
+        st.warning("No claim found. Please register an insurance claim first.")
+
+    else:
+        if st.button("Run Agentic AI Assessment"):
+
+            with st.spinner("AI agents are analysing the claim..."):
+
+                result = analyze_claim(claim)
+
+            st.subheader("Claim Understanding Agent")
+
+            st.write("Claim ID:", result["claim_id"])
+            st.write("Status:", result["status"])
+
+            st.subheader("Missing Information")
+
+            if result["missing_information"]:
+                for item in result["missing_information"]:
+                    st.warning(item)
+            else:
+                st.success("No missing required information found.")
+
+            st.subheader("Inconsistencies")
+
+            if result["inconsistencies"]:
+                for item in result["inconsistencies"]:
+                    st.error(item)
+            else:
+                st.success("No inconsistencies detected.")
+
+            st.subheader("Observations")
+
+            for item in result["observations"]:
+                st.write("•", item)
+
+            st.info(result["message"])
+
 elif page == "Claim Explainability":
 
     st.header("Claim and Fraud Explainability")
