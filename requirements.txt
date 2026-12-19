@@ -3,7 +3,7 @@ torch
 numpy
 rasterio
 matplotlib
-
 reportlab
 supabase
+torchvision
 
