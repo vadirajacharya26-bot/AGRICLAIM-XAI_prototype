@@ -1,4 +1,5 @@
 from src.model import UNet
+from agents.claim_agent import analyze_claim
 import os
 import sys
 import json
@@ -45,6 +46,7 @@ page = st.sidebar.radio(
         "Flood Prediction",
         "Insurance Claim Registration",
         "Fraud Detection",
+        "Agentic AI Assessment",
         "Claim Explainability",
         "About"
     ]
